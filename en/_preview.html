@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>preview harness</title>
+<style>
+  html,body{margin:0;padding:0;background:#FBF6EC;}
+  iframe{width:390px;height:844px;border:0;display:block;background:#FBF6EC;}
+</style>
+</head>
+<body>
+<script>
+/*  Temporary page used only to photograph the English planner at phone width
+    for the Gumroad preview images. It seeds a demo state, then loads the app
+    in a 390×844 frame. Not part of the product. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var seed = q.get('seed');
+  var P = 'planner2027en_';
+
+  function put(k, v) { localStorage.setItem(P + k, JSON.stringify(v)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  if (seed) {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf(P) === 0) localStorage.removeItem(k);
+    });
+    put('onboarded', '1');
+    put('profile', { situation: 'work', style: 'daily' });
+    put('alarm', { cycle: 'daily', time: '07:30', days: [0, 1, 2, 3, 4, 5, 6] });
+  }
+
+  if (seed === 'goals' || seed === 'capsule') {
+    var now = new Date();
+    var yearKey = String(now.getFullYear());
+    var monthKey = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    var goal = function (id, name, target, unit, reward, period, current, periodKey, dayCounts, created) {
+      return { id: id, name: name, target: target, unit: unit, reward: reward, period: period,
+               current: current, periodKey: periodKey, dayCounts: dayCounts || {}, created: created };
+    };
+    put('goal_seed1', goal('seed1', 'Read after work', 12, 'books',
+      'Any book you want from the shop', 'year', 3, yearKey, {}, 1));
+    put('goal_seed2', goal('seed2', 'Evening walk', 20, 'times',
+      'A comfortable pair of trainers', 'month', 4, monthKey, {}, 2));
+    var days = {};
+    for (var i = 0; i < 5; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      days[iso(d)] = 1;
+    }
+    put('goal_seed3', goal('seed3', 'Ten-minute tidy', 1, 'day',
+      'A cup of your favourite tea', 'day', 0, iso(now), days, 3));
+  }
+
+  if (seed === 'capsule') {
+    put('capsule_12-15_2025', { date: '12-15', year: 2025,
+      text: 'Woke at five and walked for thirty minutes. The air was better than I expected.', seed: true, ts: 0 });
+    put('capsule_12-15_2026', { date: '12-15', year: 2026,
+      text: 'The last month of the year. Built a snowman with the kids.', seed: true, ts: 0 });
+    put('capsule_12-15_2027', { date: '12-15', year: 2027,
+      text: 'A whole year at my own pace. Still walking, still reading.', seed: false, ts: Date.now() });
+  }
+
+  var f = document.createElement('iframe');
+  f.src = './index.html';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
