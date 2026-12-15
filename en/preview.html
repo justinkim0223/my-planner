@@ -28,7 +28,7 @@
     });
   }
   if (seed) {
-    put('onboarded', '1');
+    localStorage.setItem(P + 'onboarded', '1');
     put('profile', { situation: 'work', style: 'daily' });
     put('alarm', { cycle: 'daily', time: '07:30', days: [0, 1, 2, 3, 4, 5, 6] });
   }
@@ -54,13 +54,15 @@
       'A cup of your favourite tea', 'day', 0, iso(now), days, 3));
   }
 
+  var now = new Date();
   if (seed === 'capsule') {
     put('capsule_12-15_2025', { date: '12-15', year: 2025,
       text: 'Woke at five and walked for thirty minutes. The air was better than I expected.', seed: true, ts: 0 });
     put('capsule_12-15_2026', { date: '12-15', year: 2026,
       text: 'The last month of the year. Built a snowman with the kids.', seed: true, ts: 0 });
     put('capsule_12-15_2027', { date: '12-15', year: 2027,
-      text: 'A whole year at my own pace. Still walking, still reading.', seed: false, ts: Date.now() });
+      text: 'A whole year at my own pace. Still walking, still reading.', seed: false,
+      ts: new Date(now.getFullYear(), now.getMonth(), 15, 21, 30).getTime() });
   }
 
   var f = document.createElement('iframe');
