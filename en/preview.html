@@ -22,10 +22,12 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
-  if (seed) {
+  if (seed || q.has('reset')) {
     Object.keys(localStorage).forEach(function (k) {
       if (k.indexOf(P) === 0) localStorage.removeItem(k);
     });
+  }
+  if (seed) {
     put('onboarded', '1');
     put('profile', { situation: 'work', style: 'daily' });
     put('alarm', { cycle: 'daily', time: '07:30', days: [0, 1, 2, 3, 4, 5, 6] });
