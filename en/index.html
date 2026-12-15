@@ -35,7 +35,7 @@
   --gold-soft:#F7EEDC;
   --shadow:0 12px 28px rgba(84,68,44,.10);
   --shadow-sm:0 4px 14px rgba(84,68,44,.08);
-  --f-display:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,Gelasio,ui-serif,serif;
+  --f-display:'Iowan Old Style',Georgia,'Palatino Linotype',Palatino,'Book Antiqua',Gelasio,ui-serif,serif;
   --f-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
   --f-round:ui-rounded,'Trebuchet MS','Segoe UI',Inter,sans-serif;
   --bar:#FBF6EC;
@@ -339,7 +339,7 @@ h1,h2,h3,h4,p{margin:0;}
 .step-btn:active{transform:scale(.93);}
 .goal-num{
   flex:1 1 auto;min-width:0;text-align:center;font-variant-numeric:tabular-nums;
-  font-size:13px;color:var(--muted);line-height:1.2;
+  font-size:12.5px;color:var(--muted);line-height:1.2;white-space:nowrap;
 }
 .goal-num b{font-family:var(--f-round);font-size:21px;color:var(--ink);font-weight:400;letter-spacing:-.5px;}
 .goal-del{
@@ -551,16 +551,18 @@ h1,h2,h3,h4,p{margin:0;}
 /* wide screens */
 @media (min-width:640px){
   .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
-  .goal-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start;}
+  .goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
   .goal-grid .empty-card{grid-column:1 / -1;}
   .cap-list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;}
   .cover-title{font-size:40px;}
   .wiz-track{padding-top:28px;}
 }
-@media (max-width:360px){
+@media (max-width:380px){
   .q{font-size:23px;}
   .cover-title{font-size:30px;}
-  .step-btn{flex-basis:54px;}
+  .step-btn{flex-basis:50px;}
+  .goal-del{flex-basis:34px;}
+  .goal-num{font-size:11.5px;}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
@@ -773,12 +775,12 @@ h1,h2,h3,h4,p{margin:0;}
         <h2 class="q">When should I<br>nudge you about it?</h2>
         <p class="q-sub">Choose the moment you are most likely to keep.</p>
 
-        <p class="chip-label">How often <span class="lab-note">you can pick more than one</span></p>
+        <p class="chip-label">How often <span class="lab-note">· you can pick more than one</span></p>
         <div class="chips" id="cycleRow"></div>
         <div class="chips days" id="dayRow"></div>
         <p class="day-hint" id="dayHint" hidden>Choose at least one day</p>
 
-        <p class="chip-label">What time <span class="lab-note">pick the hour and minute</span></p>
+        <p class="chip-label">What time <span class="lab-note">· pick the hour and minute</span></p>
         <div class="alarm-time">
           <input type="time" id="timeInput" step="60" aria-label="Choose the reminder time">
         </div>
@@ -868,11 +870,11 @@ h1,h2,h3,h4,p{margin:0;}
     <div class="sec">
       <p class="sec-title">Reminder</p>
       <div class="profile-card">
-        <p class="chip-label">How often <span class="lab-note">you can pick more than one</span></p>
+        <p class="chip-label">How often <span class="lab-note">· you can pick more than one</span></p>
         <div class="chips" id="cycleRow2"></div>
         <div class="chips days" id="dayRow2"></div>
         <p class="day-hint" id="dayHint2" hidden>Choose at least one day</p>
-        <p class="chip-label">What time <span class="lab-note">pick the hour and minute</span></p>
+        <p class="chip-label">What time <span class="lab-note">· pick the hour and minute</span></p>
         <div class="alarm-time">
           <input type="time" id="timeInput2" step="60" aria-label="Choose the reminder time">
         </div>
@@ -1241,7 +1243,7 @@ h1,h2,h3,h4,p{margin:0;}
   function dateLong(d){ return d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}); }
   function dateShort(d){ return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}); }
   function monthDay(d){ return d.toLocaleDateString('en-US', {month:'short', day:'numeric'}); }
-  function plural(n, word){ return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : (many || one + 's')); }
   function hmText(hm){
     var p = String(hm).split(':');
     var h = Number(p[0]), m = Number(p[1]);
@@ -1509,7 +1511,7 @@ h1,h2,h3,h4,p{margin:0;}
     var s = SITUATIONS[sitKey], y = STYLES[styKey];
     if (!s || !y) return '';
     return '' +
-      '<div class="rx-top"><b>Your plan</b>' +
+      '<div class="rx-top"><b>Made for you</b>' +
         '<span class="rx-tag">' + esc(s.emoji) + ' ' + esc(s.label) + '</span>' +
         '<span class="rx-tag">' + esc(y.emoji) + ' ' + esc(y.label) + '</span>' +
       '</div>' +
@@ -1877,7 +1879,7 @@ h1,h2,h3,h4,p{margin:0;}
         '<button type="button" class="goal-del" data-act="del" aria-label="Delete goal">✕</button>';
     }
     return '<article class="goal' + (done ? ' done' : '') + just + '" data-id="' + esc(g.id) + '" data-p="' + p + '">' +
-      '<span class="stamp">Done!</span>' +
+      '<span class="stamp" aria-hidden="true">Done!</span>' +
       '<div class="goal-head">' +
         '<div class="goal-title">' +
           '<p class="goal-tags"><span class="gb gb-' + p + '">' + info.label + '</span>' +
@@ -2411,7 +2413,8 @@ h1,h2,h3,h4,p{margin:0;}
     var end = new Date(start.getTime() + 15 * 60000);
     var summary = '2027 My Pace Planner · today’s check-in';
     var when = alarmText(n);
-    var desc = when + ' reminder. Three goals or one, doing one today is enough.';
+    var desc = 'Your reminder: ' + when.charAt(0).toLowerCase() + when.slice(1) +
+      '. Three goals or one — doing one today is enough.';
     var rrule = rruleFor(n);
     var lines = [
       'BEGIN:VCALENDAR',
@@ -2532,7 +2535,7 @@ h1,h2,h3,h4,p{margin:0;}
     var name = '2027_My_Pace_Planner_backup_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
     downloadFile(name, JSON.stringify(pack, null, 2), 'application/json');
     var goals = allGoals().length;
-    toast('Backup saved · ' + plural(goals, 'goal') + ', ' + plural(n, 'entry'));
+    toast('Backup saved · ' + plural(goals, 'goal') + ', ' + plural(n, 'item'));
   }
   $('#backupBtn').addEventListener('click', backupNow);
 
