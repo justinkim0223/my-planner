@@ -784,7 +784,7 @@ h1,h2,h3,h4,p{margin:0;}
         <div class="alarm-time">
           <input type="time" id="timeInput" step="60" aria-label="Choose the reminder time">
         </div>
-        <p class="chip-label">Times that usually stick</p>
+        <p class="chip-label">Times that usually work</p>
         <div class="chips" id="timeRow"></div>
 
         <div class="alarm-sum" id="alarmSum"></div>
@@ -878,7 +878,7 @@ h1,h2,h3,h4,p{margin:0;}
         <div class="alarm-time">
           <input type="time" id="timeInput2" step="60" aria-label="Choose the reminder time">
         </div>
-        <p class="chip-label">Times that usually stick</p>
+        <p class="chip-label">Times that usually work</p>
         <div class="chips" id="timeRow2"></div>
         <div class="alarm-sum" id="alarmSum2"></div>
         <button class="btn coral" id="icsExport" type="button">📅 Add the reminder to my calendar</button>
@@ -1065,14 +1065,14 @@ h1,h2,h3,h4,p{margin:0;}
         {name:'Finish a piece', target:12, unit:'pieces', period:'year', reward:'Frame the one you love'}
       ]},
     retire: { label:'Retirement', emoji:'🌿', hint:'Twice a week is plenty',
-      rx:'Do not take on much. Twice a week, out of the house, is plenty.',
+      rx:'Don’t take on much. Twice a week, out of the house, is plenty.',
       goals:[
         {name:'Morning stretch', target:1, unit:'day', period:'day', reward:'Comfortable clothes'},
         {name:'Meet people', target:2, unit:'times', period:'week', reward:'A favourite lunch spot'},
         {name:'Take a trip', target:2, unit:'trips', period:'year', reward:'A good travel bag'}
       ]},
     lost: { label:'Finding my way', emoji:'🧭', hint:'One line today is enough',
-      rx:'Do not look for the answer first. Leave one line for today.',
+      rx:'Don’t look for the answer first. Leave one line for today.',
       goals:[
         {name:'One line a day', target:1, unit:'day', period:'day', reward:'A drink you love'},
         {name:'Walk and think', target:2, unit:'times', period:'week', reward:'A quiet café hour'},
@@ -1092,7 +1092,7 @@ h1,h2,h3,h4,p{margin:0;}
       tip:'Sunday evening, fifteen minutes: choose three things for the week.'},
     visible: {label:'The visible type', emoji:'📊', hint:'Ticks and colour are fuel',
       count:3,
-      tip:'Do not make goals you cannot count, and look at the gauge every day.'}
+      tip:'Don’t make goals you can’t count, and look at the gauge every day.'}
   };
 
   /* reminder — seven day toggles, and the hour and minute are picked directly */
@@ -1138,17 +1138,17 @@ h1,h2,h3,h4,p{margin:0;}
     ['Well begun is half done.', 'Aristotle'],
     ['You may delay, but time will not.', 'Benjamin Franklin'],
     ['The step you take today is the one that makes the road.', ''],
-    ['It does not have to be perfect. It has to continue.', ''],
+    ['It doesn’t have to be perfect. It has to continue.', ''],
     ['One a day is 365 by the end of the year.', ''],
     ['Slow is fine, as long as the direction is right.', ''],
     ['A little better than yesterday is enough.', ''],
     ['Rest is part of the plan, not a break from it.', ''],
     ['Just fill today’s first box.', ''],
     ['What you write down becomes visible. What is visible changes.', ''],
-    ['Do not try to do it well. Do it often.', ''],
+    ['Don’t try to do it well. Do it often.', ''],
     ['The best time to start is now.', ''],
-    ['Three days of trying, three times over, is nine days of trying.', ''],
-    ['The one who does not quit is the one who arrives.', ''],
+    ['Little and often fills the purse.', ''],
+    ['The one who doesn’t quit is the one who arrives.', ''],
     ['Today’s small choice makes next year’s version of you.', ''],
     ['One box filled puts the next one within reach.', ''],
     ['The long way round is still a way.', ''],
@@ -1160,7 +1160,7 @@ h1,h2,h3,h4,p{margin:0;}
     ['You are doing better today than you think.', ''],
     ['Slow and steady still arrives.', ''],
     ['Walk at your own pace and you will get there.', ''],
-    ['You cannot know until you try.', ''],
+    ['You can’t know until you try.', ''],
     ['Everything is hard before it is easy.', 'Goethe'],
     ['Say your dream out loud and it comes closer.', ''],
     ['A little is better than nothing at all.', ''],
@@ -2290,7 +2290,7 @@ h1,h2,h3,h4,p{margin:0;}
     } else if (isAndroid()){
       sub = 'Chrome, Edge and Samsung Internet all work the same way.';
       body = stepRows([
-        [iconMenu(), 'Tap the ⋮ menu', 'top right of the browser'],
+        [iconMenu(), 'Tap the browser menu', 'the three dots, top right'],
         [iconSquarePlus(), 'Choose “Add to Home screen”', 'it may say “Install app”'],
         [iconCheck(), 'Tap “Add”', 'done — the icon is on your home screen']
       ]);
