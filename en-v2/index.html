@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f4ea"><title>Same Day · 2027 Planner</title>
+<meta name="description" content="One line today. A little perspective next year. A private, browser-local three-year journal and goal planner.">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--paper:#f8f4ea;--card:#fffdf7;--ink:#23382d;--muted:#52655a;--line:#dedbcf;--green:#29523f;--wash:#e5eee2;--gold:#b86b43}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}main{max-width:760px;margin:auto;padding:0 clamp(15px,5vw,45px) 32px}
+header{display:flex;align-items:center;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--line);gap:12px}.brand{font:700 22px Georgia,serif;color:var(--ink);text-decoration:none}.tag{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:750;color:var(--green)}nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0}
+section{padding-top:13px}.hero{padding:clamp(23px,6vw,46px) 0 16px}[hidden]{display:none!important}h1,h2,h3,p{margin:0 0 10px}h1{font:700 clamp(38px,9vw,71px)/1.04 Georgia,serif;letter-spacing:-.06em}h2{font:700 clamp(29px,7vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em}h3{font-size:17px}.lede{color:var(--muted);max-width:48ch}.small{color:var(--muted);font-size:.88rem}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stack{display:grid;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}.callout{background:var(--wash)}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 13px;min-height:44px;font-weight:650}button.primary,nav button[aria-current=page]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.55;cursor:default}summary{cursor:pointer;font-weight:700}label{display:grid;gap:4px;font-weight:650}input:not([type=checkbox]),select,textarea{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px;min-width:0;max-width:100%}textarea{width:100%;resize:vertical;min-height:98px}.samples,.years{display:grid;gap:8px}.note{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}.note.now{border-color:var(--green);background:var(--wash)}.note strong{margin-right:8px}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progress{width:100%;accent-color:var(--green)}hr{border:0;border-top:1px solid var(--line);margin:17px 0}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(min-width:590px){.years{grid-template-columns:repeat(3,minmax(0,1fr))}.samples{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.fieldrow{grid-template-columns:1fr}main{padding-left:12px;padding-right:12px}}
+</style></head>
+<body><main>
+<header><a href="#home" class="brand">Same Day</a><span class="tag">2027 · Edition 2</span></header>
+<nav aria-label="Planner"><button data-page="home" aria-current="page">Start</button><button data-page="journal">Journal</button><button data-page="goals">Goals</button><button data-page="settings">Settings</button></nav>
+<section id="home"><div class="hero"><p class="tag">A three-year journal &amp; goal planner</p><h1>One line today.<br>Same day next year.</h1><p class="lede">Notice how your life changes by seeing what you wrote on this date in years past. Start with one line, even on the busiest days.</p></div>
+<div class="row"><button class="primary" data-page="journal">Write one line</button><button data-page="goals">Set a goal</button></div>
+<details class="card callout"><summary>See how the time capsule works</summary><p class="small">December 16 · Example only, not your saved entries</p><div class="samples"><div class="note"><strong>2027</strong> Took the long way home and left my phone in my pocket.</div><div class="note"><strong>2028</strong> Read last year's note and took the same walk again.</div></div></details>
+<p class="small">No account. Your entries stay in this browser and do not sync. Export a backup to move your data.</p></section>
+<section id="journal" hidden><p class="tag">Same date, across three years</p><h2>Time capsule</h2>
+<div class="row"><button id="prev" aria-label="Previous day">‹</button><label><span class="sr">Entry date</span><input type="date" id="date" min="1900-01-01" max="9999-12-31"></label><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div>
+<div id="years" class="years" aria-label="Entries on the same date"></div>
+<form id="journal-form" class="card stack"><div class="row"><span id="prompt"></span><button id="shuffle" type="button">New prompt</button></div>
+<label><span id="entry-label">Entry</span><textarea maxlength="600" required id="entry" placeholder="One honest sentence is enough." aria-describedby="privacy"></textarea></label>
+<p class="small" id="privacy">Saved in this browser only. Clearing browser data may erase entries. There is no automatic sync.</p><div class="row"><button class="primary" id="save-entry">Save entry</button><button type="button" id="backup-journal">Download backup</button></div><div role="status" id="journal-state"></div></form></section>
+<section id="goals" hidden><p class="tag">Build momentum at your pace</p><h2>Goals</h2>
+<details class="card"><summary>Use a starter goal</summary><p class="small">Choose a starting point and make it your own before saving.</p><div class="row" id="presets"></div></details>
+<form id="goal-form" class="card stack"><h3>New goal</h3><label>Goal name<input required maxlength="80" id="goal-name" placeholder="e.g. Take a walk after work"></label>
+<div class="fieldrow"><label>Frequency<select id="period"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option><option value="year">Yearly</option></select></label><label>Target per period<input type="number" min="1" max="10000" step="1" required id="target" value="1"></label></div>
+<div class="fieldrow"><label>Unit (optional)<input maxlength="20" id="unit" placeholder="e.g. walks"></label><label>Reward (optional)<input maxlength="80" id="reward" placeholder="e.g. an afternoon off"></label></div>
+<div class="row"><button class="primary">Add goal</button><button id="cancel-edit" type="button" hidden>Cancel editing</button></div><span role="status" id="goal-state"></span></form>
+<div id="goal-list"></div></section>
+<section id="settings" hidden><p class="tag">Your records, your copy</p><h2>Settings</h2>
+<div class="card stack"><h3>Backup and restore</h3><p class="small">A backup contains your journal and goals. Keep it private. Importing a backup replaces the current data only after you confirm.</p>
+<div class="row"><button id="backup-settings">Download backup</button><label>Choose a backup file<input id="restore" type="file" accept=".json,application/json"></label></div>
+<div class="card callout" id="restore-confirm" hidden><p>Restore this backup and replace the current journal and goals?</p><div class="row"><button class="primary" id="restore-yes">Restore and replace</button><button id="restore-no">Cancel</button></div></div><span role="status" id="settings-state"></span></div>
+<form id="calendar" class="card stack"><h3>Calendar reminders</h3><p class="small">This planner does not send notifications. Download the .ics file, import it into a compatible calendar, then check its notification settings. Remove old repeating events before importing a changed schedule.</p>
+<div class="fieldrow"><label>Repeat<select id="repeat"><option value="daily">Every day</option><option value="weekly">Once a week</option></select></label><label>Local time<input required type="time" id="time" value="20:00"></label></div><div class="row"><button class="primary">Download calendar file</button></div><div role="status" id="calendar-state"></div></form></section>
+<footer class="small">Same Day · Browser-local by design. Back up before switching devices or browsers.</footer></main>
+<script>
+'use strict';
+const $=(s)=>document.querySelector(s), all=(s)=>[...document.querySelectorAll(s)];
+const KEY='same_day_en_v2', FORMAT='same-day-en-backup-1';
+const blank=()=>({entries:{},goals:[]});
+function isDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)&&iso(dateOf(v))===v;}
+function valid(x){return !!x&&typeof x==='object'&&x.entries&&typeof x.entries==='object'&&!Array.isArray(x.entries)&&Object.entries(x.entries).every(([k,v])=>isDate(k)&&typeof v==='string'&&v.length<=600)&&Array.isArray(x.goals)&&x.goals.every(g=>g&&typeof g.id==='string'&&typeof g.name==='string'&&typeof g.unit==='string'&&typeof g.reward==='string'&&['day','week','month','year'].includes(g.period)&&Number.isInteger(g.target)&&g.target>=1&&g.target<=10000&&g.counts&&typeof g.counts==='object'&&!Array.isArray(g.counts)&&Object.values(g.counts).every(n=>Number.isInteger(n)&&n>=0));}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return valid(x)?x:blank();}catch{return blank();}}
+let model=load(), active='home', selected=iso(new Date()), promptOffset=0, pending=null, editing=null; 
+function commit(next){try{localStorage.setItem(KEY,JSON.stringify(next));model=next;return true;}catch{return false;}}
+const copy=()=>JSON.parse(JSON.stringify(model));
+function p2(n){return String(n).padStart(2,'0');}
+function iso(d){return String(d.getFullYear()).padStart(4,'0')+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function dateOf(v){const [y,m,d]=v.split('-').map(Number);const t=new Date(0);t.setFullYear(y,m-1,d); t.setHours(12,0,0,0);return t;}
+function labelDate(v){return new Intl.DateTimeFormat('en',{dateStyle:'long'}).format(dateOf(v));}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+function show(to){if(!['home','journal','goals','settings'].includes(to))to='home';active=to;['home','journal','goals','settings'].forEach(k=>$('#'+k).hidden=k!==to);all('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.page===to?'page':'false'));if(to==='journal')renderJournal();if(to==='goals')renderGoals();window.scrollTo(0,0);}
+all('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(leaveOkay())show(b.dataset.page);}));
+$('.brand').addEventListener('click',e=>{e.preventDefault();if(leaveOkay())show('home');});
+function leaveOkay(){return active!=='journal'||$('#entry').value.trim()===(model.entries[selected]||'')||window.confirm('Leave this unsaved entry?');}
+const prompts=['What is one thing you want to remember?','What made the day a little easier?','Who made you smile?','What surprised you today?','What felt different from a year ago?','What small thing did you do for yourself?'];
+function prompt(){const t=dateOf(selected);$('#prompt').textContent=prompts[(t.getMonth()+t.getDate()+promptOffset)%prompts.length];}
+function renderJournal(){$('#date').value=selected;const y=Number(selected.slice(0,4)), host=$('#years');host.replaceChildren();
+for(let n=y-2;n<=y;n++){const key=n+selected.slice(4), note=el('div','',n===y?'note now':'note');note.append(el('strong',String(n)),el('span',!isDate(key)?'This date does not occur in this year.':model.entries[key]||'No entry for this date.'));host.append(note);}
+$('#entry-label').textContent='One line for '+labelDate(selected);$('#entry').value=model.entries[selected]||'';$('#save-entry').textContent=model.entries[selected]?'Update entry':'Save entry';$('#journal-state').textContent='';prompt();}
+function choose(v){if(v===selected||!isDate(v)||v<'1900-01-01'||!leaveOkay()){$('#date').value=selected;return;}selected=v;renderJournal();}
+function offset(n){const d=dateOf(selected);d.setDate(d.getDate()+n);choose(iso(d));}
+$('#date').addEventListener('change',e=>choose(e.target.value));$('#prev').onclick=()=>offset(-1);$('#next').onclick=()=>offset(1);$('#today').onclick=()=>choose(iso(new Date()));$('#shuffle').onclick=()=>{promptOffset++;prompt();};
+$('#journal-form').onsubmit=e=>{e.preventDefault();const v=$('#entry').value.trim();if(!v){$('#journal-state').textContent='Write a line first.';return;}const next=copy();next.entries[selected]=v;const existed=!!model.entries[selected];if(commit(next)){renderJournal();$('#journal-state').textContent=(existed?'Updated ':'Saved ')+labelDate(selected)+'.';}else $('#journal-state').textContent='Storage is unavailable. Copy your entry before leaving this page.';};
+const presets=[['Read after work','year',12,'books'],['Make time to move','week',3,'sessions'],['Take ten quiet minutes','day',1,'day'],['Finish a creative project','month',1,'project']];
+for(const [name,p,t,u] of presets){const b=el('button',name);b.type='button';b.onclick=()=>{$('#goal-name').value=name;$('#period').value=p;$('#target').value=t;$('#unit').value=u;$('#goal-name').focus();};$('#presets').append(b);}
+function scope(p){const d=new Date();if(p==='year')return iso(d).slice(0,4);if(p==='month')return iso(d).slice(0,7);if(p==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);}
+function resetGoal(){editing=null;$('#goal-form').reset();$('#goal-form h3').textContent='New goal';$('#goal-form button.primary').textContent='Add goal';$('#cancel-edit').hidden=true;}
+$('#cancel-edit').onclick=resetGoal;
+$('#goal-form').onsubmit=e=>{e.preventDefault();const name=$('#goal-name').value.trim();if(!name)return;const out=$('#goal-state'),next=copy(),old=next.goals.find(g=>g.id===editing),period=$('#period').value;
+const g={id:editing||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2)),name,period,target:Number($('#target').value),unit:$('#unit').value.trim(),reward:$('#reward').value.trim(),counts:old&&old.period===period?old.counts:{}};
+if(old&&old.period!==period&&!window.confirm('Changing frequency resets this goal’s progress. Continue?'))return;
+if(old)next.goals[next.goals.indexOf(old)]=g;else next.goals.push(g);
+if(commit(next)){resetGoal();renderGoals();out.textContent='Goal saved.';}else out.textContent='Unable to save. Browser storage may be blocked.';};
+function changeGoal(id,n){const next=copy(),g=next.goals.find(x=>x.id===id),k=scope(g.period);g.counts[k]=Math.max(0,Math.min(g.target,(g.counts[k]||0)+n));if(commit(next))renderGoals();else $('#goal-state').textContent='Unable to save progress.';}
+function renderGoals(){const list=$('#goal-list');list.replaceChildren();if(!model.goals.length)list.append(el('p','No goals yet. Add one to get started.','small'));
+for(const g of model.goals){const card=el('article','','card'), n=Math.min(g.target,g.counts[scope(g.period)]||0), r=el('div','','row'), p=el('progress','','progress');p.max=g.target;p.value=n;p.setAttribute('aria-label',g.name+' progress');
+card.append(el('h3',g.name),el('p',({day:'Today',week:'This week',month:'This month',year:'This year'})[g.period]+' · '+n+' / '+g.target+(g.unit?' '+g.unit:''),'small'),p);
+if(g.reward)card.append(el('p','Reward: '+g.reward,'small'));
+for(const [title,fn] of [['−1',()=>changeGoal(g.id,-1)],['+1',()=>changeGoal(g.id,1)],['Edit',()=>{editing=g.id;$('#goal-name').value=g.name;$('#period').value=g.period;$('#target').value=g.target;$('#unit').value=g.unit;$('#reward').value=g.reward;$('#goal-form h3').textContent='Edit goal';$('#goal-form button.primary').textContent='Save changes';$('#cancel-edit').hidden=false;$('#goal-name').focus();}],['Delete',()=>{if(window.confirm('Delete “'+g.name+'”?')){const next=copy();next.goals=next.goals.filter(x=>x.id!==g.id);if(commit(next)){if(editing===g.id)resetGoal();renderGoals();}else $('#goal-state').textContent='Unable to delete this goal.';}}]]){const b=el('button',title);b.type='button';b.setAttribute('aria-label',title+' '+g.name);b.onclick=fn;r.append(b);}card.append(r);list.append(card);}}
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function backup(){download('same-day-backup-'+iso(new Date())+'.json',JSON.stringify({format:FORMAT,data:model},null,2),'application/json');$(active==='journal'?'#journal-state':'#settings-state').textContent='Backup file downloaded.';}
+$('#backup-journal').onclick=$('#backup-settings').onclick=backup;
+$('#restore').onchange=async e=>{pending=null;$('#restore-confirm').hidden=true;const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>5_000_000)throw Error();const x=JSON.parse(await f.text());if(x.format!==FORMAT||!valid(x.data))throw Error();pending=x.data;$('#restore-confirm').hidden=false;$('#settings-state').textContent='Backup ready to restore.';}catch{$('#settings-state').textContent='This is not a valid Same Day English backup.';}};
+$('#restore-no').onclick=()=>{pending=null;$('#restore-confirm').hidden=true;$('#settings-state').textContent='Restore canceled.';};$('#restore-yes').onclick=()=>{if(!pending)return;if(commit(pending)){pending=null;resetGoal();$('#restore-confirm').hidden=true;$('#settings-state').textContent='Backup restored.';}else $('#settings-state').textContent='Could not restore. Your current data was not replaced.';};
+$('#calendar').onsubmit=e=>{e.preventDefault();const [h,m]=$('#time').value.split(':').map(Number), now=new Date(), t=new Date(now);t.setHours(h,m,0,0);if(t<=now)t.setDate(t.getDate()+1);const stamp=(d)=>iso(d).replaceAll('-','')+'T'+p2(d.getHours())+p2(d.getMinutes())+'00',utc=now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';const freq=$('#repeat').value==='daily'?'DAILY':'WEEKLY';
+const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Same Day Planner//Calendar//EN','BEGIN:VEVENT','UID:same-day-'+now.getTime()+'@same-day-planner','DTSTAMP:'+utc,'DTSTART:'+stamp(t),'DURATION:PT10M','RRULE:FREQ='+freq+';COUNT='+(freq==='DAILY'?365:52),'SUMMARY:Same Day - Write one line','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:Write one line in Same Day','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+download('same-day-reminder.ics',body,'text/calendar');$('#calendar-state').textContent='File ready. Import it in your calendar to finish.';};
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost')&&!location.search.includes('offlinefile')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
